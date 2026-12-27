@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Antennae — NGC 4038 &amp; NGC 4039 · 3D Galaxies</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="app" aria-label="Interactive 3D Antennae Galaxies NGC 4038 and NGC 4039 canvas"></div>
+
+    <div class="hud-layer">
+      <header class="title-overlay">
+        <h1 class="galaxy-title" id="galaxy-title">Antennae</h1>
+        <p class="galaxy-subtitle" id="galaxy-subtitle">Interacting Galaxies · NGC 4038 &amp; NGC 4039</p>
+      </header>
+
+      <div class="hint-overlay">
+        Drag to orbit &middot; Scroll to zoom &middot; H to toggle UI
+      </div>
+
+      <div class="controls-wrapper">
+        <aside class="controls-panel" id="controls-panel" aria-hidden="true">
+          <div class="panel-header">
+            <span class="panel-title">Controls</span>
+            <button class="panel-action-btn" id="btn-play-pause" type="button">Pause</button>
+          </div>
+
+          <div class="view-group">
+            <span class="control-label">Camera View</span>
+            <div class="view-buttons">
+              <button class="panel-action-btn active" id="btn-view-wide" type="button" aria-pressed="true">
+                Full Antennae
+              </button>
+              <button class="panel-action-btn" id="btn-view-core" type="button" aria-pressed="false">
+                Hubble Core
+              </button>
+            </div>
+          </div>
+
+          <label class="control-row" for="slider-rotation">
+            <span class="control-label">
+              Rotation Speed
+              <span class="control-value" id="val-rotation">1.0&times;</span>
+            </span>
+            <input
+              id="slider-rotation"
+              type="range"
+              min="0"
+              max="4"
+              step="0.1"
+              value="1"
+            />
+          </label>
+
+          <label class="control-row" for="slider-float">
+            <span class="control-label">
+              Float Motion
+              <span class="control-value" id="val-float">1.0&times;</span>
+            </span>
+            <input
+              id="slider-float"
+              type="range"
+              min="0"
+              max="3"
+              step="0.1"
+              value="1"
+            />
+          </label>
+
+          <label class="control-row" for="slider-bloom">
+            <span class="control-label">
+              Bloom Glow
+              <span class="control-value" id="val-bloom">0.46</span>
+            </span>
+            <input
+              id="slider-bloom"
+              type="range"
+              min="0"
+              max="1.4"
+              step="0.02"
+              value="0.46"
+            />
+          </label>
+
+          <div class="panel-footer">
+            <button class="panel-btn" id="btn-reset-view" type="button">Reset View</button>
+          </div>
+        </aside>
+
+        <button
+          class="controls-toggle"
+          id="controls-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="controls-panel"
+        >
+          Controls
+        </button>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
